@@ -100,8 +100,7 @@ namespace TofuSkipDK
         return player->GetTeamId() == TEAM_ALLIANCE ? QUEST_FINAL_ALLIANCE : QUEST_FINAL_HORDE;
     }
 
-    // The skip is finished once the final quest is turned in (or, for a
-    // character from an older build, still in the log).
+    // The skip is finished once the final quest is turned in or in the log.
     bool IsSkipFinished(Player* player)
     {
         return player->GetQuestStatus(FinalQuest(player)) != QUEST_STATUS_NONE || player->IsQuestRewarded(FinalQuest(player));
@@ -195,7 +194,6 @@ namespace TofuSkipDK
         uint32 turnedIn = 0;
         for (uint32 questId : AllQuests(player))
         {
-            // A quest can be missing from the world database.
             Quest const* quest = sObjectMgr->GetQuestTemplate(questId);
             if (!quest)
             {
@@ -441,15 +439,13 @@ public:
 
 private:
         // The cloak menu. With nothing to choose (no choice items, or the cloak
-        // quest was turned in earlier by an older build) it goes straight to the
-        // weapon menu.
+        // quest already turned in) it goes straight to the weapon menu.
         static void ShowCloakMenu(Player* player, Creature* creature)
         {
             ClearGossipMenuFor(player);
             std::vector<uint32> cloaks = TofuSkipDK::ChoiceIndexes(TofuSkipDK::QUEST_CLOAK_CHOICE);
             if (cloaks.empty() || player->IsQuestRewarded(TofuSkipDK::QUEST_CLOAK_CHOICE))
             {
-                // Nothing to choose: go straight to the weapon menu.
                 ShowWeaponMenu(player, creature, 0);
                 return;
             }

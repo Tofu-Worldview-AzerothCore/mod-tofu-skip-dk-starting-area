@@ -17,7 +17,7 @@
 - On the confirmed pick, every quest is turned in (the cloak and weapon quests with the picked items), the level and trained spells are set, the gold is reset, the weapon gets its rune, the hearthstone is set to Stormwind or Orgrimmar, and the player is teleported there 3 seconds later, so the client's item queries for the new rewards are answered before the loading screen (the core drops item queries while the player is between maps). Each step is written to `Server.log` with the prefix `Skip DK:`.
 - The final quest, Where Kings Walk (13188) or Warchief's Blessing (13189), is turned in as part of the skip, so its Stormwind or Orgrimmar reputation and XP are applied, and the letter is consumed. The skip option disappears once that quest is turned in.
 - The Lich King keeps his vanilla gossip text and quest entries; the "Skip DK zone" option (chat icon) is appended after them.
-- A character left half-skipped by an older build (the cloak or weapon quest still in the log, or already turned in) is handled by the same menus: a quest already turned in is not offered again, and a quest in the log is turned in with the picked item.
+- A character with the cloak or weapon quest still in the log, or already turned in, is handled by the same menus: a quest already turned in is not offered again, and a quest in the log is turned in with the picked item.
 - The click keeps gossip action 1, and the cloak and weapon picks use actions 1100 to 1299, so a module that watches those actions (the Tofu challenge-modes fork) still blocks them.
 - The first-login automatic skip (`Skip.Deathknight.Starter.Enable`) has no menus and gives the first reward of each choice quest.
 
