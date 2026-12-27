@@ -11,6 +11,6 @@ Fork of [mod-skip-dk-starting-area](https://github.com/azerothcore/mod-skip-dk-s
 
 ## Install
 
-Clone into `modules/` of your AzerothCore source, re-run CMake, and rebuild. Copy `conf/skip_dk_module.conf.dist` to `skip_dk_module.conf`.
+Clone into your AzerothCore source: `git clone https://github.com/Tofu-Worldview-AzerothCore/mod-tofu-skip-dk-starting-area modules/mod-skip-dk-starting-area`, re-run CMake, and rebuild. Copy `conf/skip_dk_module.conf.dist` to `skip_dk_module.conf`.
 
 License: MIT. Maintained for [Tofu Worldview](https://github.com/Tofu-Worldview-AzerothCore).
